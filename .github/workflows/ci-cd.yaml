@@ -26,3 +26,17 @@ jobs:
           tags: |
             ghcr.io/manishthakur2/wisecow:latest
             ghcr.io/manishthakur2/wisecow:${{ github.sha }}
+ deploy:
+    needs: build
+    runs-on: self-hosted
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Use the image built from this commit
+        run: sed -i "s|image: .*|image: ghcr.io/manishthakur2/wisecow:${{ github.sha }}|" k8s/deployment.yaml
+
+      - name: Deploy
+        run: kubectl --context kind-wisecow apply -f k8s/
+
+      - name: Wait for rollout
+        run: kubectl --context kind-wisecow rollout status deployment/wisecow --timeout=180s

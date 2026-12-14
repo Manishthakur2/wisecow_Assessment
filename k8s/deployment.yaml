@@ -16,7 +16,7 @@ spec:
         app: wisecow
     spec:
       containers:
-      - image: wisecow:latest
+      - image: ghcr.io/manishthakur2/wisecow:latest
         imagePullPolicy: IfNotPresent
         name: wisecow
         ports:
