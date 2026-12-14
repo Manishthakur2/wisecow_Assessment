@@ -26,7 +26,7 @@ jobs:
           tags: |
             ghcr.io/manishthakur2/wisecow:latest
             ghcr.io/manishthakur2/wisecow:${{ github.sha }}
- deploy:
+  deploy:
     needs: build
     runs-on: self-hosted
     steps:
