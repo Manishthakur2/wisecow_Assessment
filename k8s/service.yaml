@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: wisecow
+  name: wisecow
+spec:
+  ports:
+  - name: 80-4499
+    port: 80
+    protocol: TCP
+    targetPort: 4499
+  selector:
+    app: wisecow
+  type: ClusterIP
+status:
+  loadBalancer: {}

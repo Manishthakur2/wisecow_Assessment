@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: wisecow
+  name: wisecow
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: wisecow
+  strategy: {}
+  template:
+    metadata:
+      labels:
+        app: wisecow
+    spec:
+      containers:
+      - image: wisecow:latest
+        imagePullPolicy: IfNotPresent
+        name: wisecow
+        ports:
+        - containerPort: 4499
+        resources: {}
+status: {}
